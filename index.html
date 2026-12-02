@@ -11,51 +11,67 @@
         body {
             margin: 0;
             padding: 0;
-            background-image: url('bg-desktop.jpg');
+            background-color: #000;
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             background-repeat: no-repeat;
             font-family: system-ui, -apple-system, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
             color: #fff;
+            transition: background-image 0.3s ease-in-out;
         }
-        @media (orientation: portrait) {
-            body {
-                background-image: url('bg-mobile.jpg');
-            }
+        .layout-wrapper {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            align-items: center;
+        }
+        .align-right {
+            justify-content: flex-end;
+            padding-right: 12vw;
+        }
+        .align-left {
+            justify-content: flex-start;
+            padding-left: 12vw;
+        }
+        .align-center {
+            justify-content: center;
+            padding: 0 5vw;
         }
         .container {
             background: rgba(20, 20, 25, 0.4);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            padding: 50px 40px;
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
             width: 90%;
-            max-width: 450px;
+            max-width: 420px;
             text-align: center;
+        }
+        @media (orientation: portrait) {
+            .layout-wrapper {
+                justify-content: center !important;
+                padding: 0 5vw !important;
+            }
         }
         .logo {
             max-width: 100%;
             width: 280px;
-            margin-bottom: 5px;
+            margin-bottom: 10px;
             filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
         }
         .subtitle {
             font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.7);
             margin-bottom: 20px;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             font-weight: bold;
         }
         .counter {
             font-size: 7rem;
-            font-weight: 800;
+            font-weight: 900;
             line-height: 1;
             margin: 20px 0;
             color: #fff;
@@ -65,7 +81,7 @@
             display: none;
             flex-direction: column;
             gap: 15px;
-            margin-top: 40px;
+            margin-top: 35px;
         }
         .btn-group {
             display: flex;
@@ -105,7 +121,7 @@
             background: rgba(0, 0, 0, 0.5);
             color: white;
             padding: 12px 15px;
-            font-size: 0.95rem;
+            font-size: 1rem;
             border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             outline: none;
@@ -118,7 +134,7 @@
             background: rgba(0, 0, 0, 0.7);
         }
         input::placeholder {
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(255, 255, 255, 0.4);
         }
         #statusMsg {
             font-size: 0.85rem;
@@ -126,35 +142,79 @@
             margin-top: 10px;
             min-height: 20px;
         }
-        @media (max-width: 480px) {
-            .container { padding: 40px 20px; }
-            .logo { width: 220px; }
-            .counter { font-size: 5rem; }
-            button { padding: 12px 25px; }
-        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <img src="logo.png" alt="GTA VI" class="logo">
-        <div class="subtitle">MENTIONS COUNTER</div>
-        <div class="counter" id="countDisplay">0</div>
-        
-        <div class="admin-login" id="adminLogin">
-            <input type="password" id="passInput" placeholder="Password">
-            <button id="loginBtn">Login</button>
-        </div>
-
-        <div class="controls" id="adminControls">
-            <div class="btn-group">
-                <button id="addBtn">+</button>
-                <button id="subBtn">-</button>
+    <div id="layoutWrapper" class="layout-wrapper">
+        <div class="container">
+            <img src="https://www.rockstargames.com/VI/_next/static/media/vi.0hxa9~pf214xe.png?akim=1&imdensity=1&imwidth=360" alt="GTA VI" class="logo">
+            <div class="subtitle">MENTIONS COUNTER</div>
+            <div class="counter" id="countDisplay">0</div>
+            
+            <div class="admin-login" id="adminLogin">
+                <input type="password" id="passInput" placeholder="Password">
+                <button id="loginBtn">Login</button>
             </div>
-            <div id="statusMsg"></div>
+
+            <div class="controls" id="adminControls">
+                <div class="btn-group">
+                    <button id="addBtn">+</button>
+                    <button id="subBtn">-</button>
+                </div>
+                <div id="statusMsg"></div>
+            </div>
         </div>
     </div>
 
     <script>
+        const ghOwner = 'YOUR_GITHUB_USERNAME';
+        const ghRepo = 'YOUR_REPOSITORY_NAME';
+        
+        const TOKEN_PART_1 = 'ghp_FIRST_HALF_OF_YOUR_TOKEN';
+        const TOKEN_PART_2 = 'SECOND_HALF_OF_YOUR_TOKEN';
+        const ghToken = TOKEN_PART_1 + TOKEN_PART_2;
+
+        const bgsRight = [
+            "https://www.rockstargames.com/VI/_next/static/media/musicDesktop.0zwcbzhynnsc-.jpg?akim=1&imdensity=1&imwidth=2560",
+            "https://www.rockstargames.com/VI/_next/static/media/mediaDesktop.11iioep6d3wsf.jpg?akim=1&imdensity=1&imwidth=2560",
+            "https://www.rockstargames.com/VI/_next/static/media/gtaplusDesktop.0tq_of6u58s3a.jpg?akim=1&imdensity=1&imwidth=2560"
+        ];
+        
+        const bgsLeft = [
+            "https://www.rockstargames.com/VI/_next/static/media/screenshotsDesktop.0q9.0q677hl7h.jpg?akim=1&imdensity=1&imwidth=2560",
+            "https://www.rockstargames.com/VI/_next/static/media/onlyInLeonidaDesktop.15y2n40f3axwo.jpg?akim=1&imdensity=1&imwidth=2560"
+        ];
+        
+        const bgsMobile = [
+            "https://www.rockstargames.com/VI/_next/static/media/pre-load.0zuzm7cd1f3h1.jpg?akim=1&imdensity=1&imwidth=1280",
+            "https://www.rockstargames.com/VI/_next/static/media/trailer-2.0l.7aqib91fz6.jpg?akim=1&imdensity=1&imwidth=1280",
+            "https://www.rockstargames.com/VI/_next/static/media/trailer-1.06b6paykx247w.jpg?akim=1&imdensity=1&imwidth=1280"
+        ];
+
+        function setRandomBackground() {
+            const isMobile = window.matchMedia("(orientation: portrait)").matches;
+            let selectedBg = "";
+            let layoutClass = "";
+
+            if (isMobile) {
+                selectedBg = bgsMobile[Math.floor(Math.random() * bgsMobile.length)];
+                layoutClass = "align-center";
+            } else {
+                const allDesktop = [
+                    ...bgsRight.map(url => ({url, align: 'align-right'})),
+                    ...bgsLeft.map(url => ({url, align: 'align-left'}))
+                ];
+                const choice = allDesktop[Math.floor(Math.random() * allDesktop.length)];
+                selectedBg = choice.url;
+                layoutClass = choice.align;
+            }
+
+            document.body.style.backgroundImage = `url('${selectedBg}')`;
+            document.getElementById('layoutWrapper').className = `layout-wrapper ${layoutClass}`;
+        }
+
+        setRandomBackground();
+
         const countDisplay = document.getElementById('countDisplay');
         const adminLogin = document.getElementById('adminLogin');
         const adminControls = document.getElementById('adminControls');
@@ -164,17 +224,14 @@
         const subBtn = document.getElementById('subBtn');
         const statusMsg = document.getElementById('statusMsg');
 
-        const ghOwner = '123SONIC321';
-        const ghRepo = 'GTA-VI-counter';
-
         let currentCount = 0;
-        let ghToken = localStorage.getItem('ghToken') || '';
+        let isAdminLogged = sessionStorage.getItem('isAdmin') === 'true';
 
         const urlParams = new URLSearchParams(window.location.search);
         const isAdmin = urlParams.get('admin') === 'true';
 
         if (isAdmin) {
-            if (ghToken) {
+            if (isAdminLogged) {
                 adminControls.style.display = 'flex';
             } else {
                 adminLogin.style.display = 'flex';
@@ -182,40 +239,32 @@
         }
 
         loginBtn.addEventListener('click', () => {
-            const token = passInput.value.trim();
-            if(token) {
-                localStorage.setItem('ghToken', token);
-                ghToken = token;
+            if (passInput.value === 'admin') {
+                sessionStorage.setItem('isAdmin', 'true');
+                isAdminLogged = true;
                 adminLogin.style.display = 'none';
                 adminControls.style.display = 'flex';
                 fetchCount();
+            } else {
+                statusMsg.innerText = 'Wrong Password';
+                statusMsg.style.color = '#ff4444';
+                setTimeout(() => statusMsg.innerText = '', 2000);
             }
         });
 
         async function fetchCount() {
             try {
-                const url = (isAdmin && ghToken) 
-                    ? `https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/count.json` 
-                    : `count.json?t=${Date.now()}`;
-                
-                const headers = (isAdmin && ghToken) ? { 'Authorization': `token ${ghToken}` } : {};
-                const res = await fetch(url, { headers });
-                
-                if (isAdmin && ghToken) {
-                    if (res.ok) {
-                        const data = await res.json();
-                        const content = JSON.parse(decodeURIComponent(escape(atob(data.content))));
-                        currentCount = content.count;
-                    }
-                } else {
-                    if (res.ok) {
-                        const data = await res.json();
-                        currentCount = data.count;
-                    }
+                const url = `count.json?t=${Date.now()}`;
+                const res = await fetch(url);
+                if (res.ok) {
+                    const data = await res.json();
+                    currentCount = data.count;
+                    countDisplay.innerText = currentCount;
                 }
-                countDisplay.innerText = currentCount;
             } catch (e) {
-                if (isAdmin) statusMsg.innerText = "Error";
+                if (isAdminLogged) {
+                    statusMsg.innerText = "Fetch Error";
+                }
             }
         }
 
@@ -250,9 +299,8 @@
                     statusMsg.style.color = '#00ffaa';
                     setTimeout(() => statusMsg.innerText = '', 2000);
                 } else {
-                    statusMsg.innerText = 'Failed. Wrong Password?';
+                    statusMsg.innerText = 'Update failed. Check repo info/token.';
                     statusMsg.style.color = '#ff4444';
-                    localStorage.removeItem('ghToken');
                 }
             } catch (e) {
                 statusMsg.innerText = 'Network Error';
