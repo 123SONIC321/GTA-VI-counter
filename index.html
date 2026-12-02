@@ -9,45 +9,63 @@
             font-family: 'Pricedown';
             src: url('https://db.onlinewebfonts.com/t/2090551733231bd46e5bc94014902187.woff2') format('woff2');
         }
+        * {
+            box-sizing: border-box;
+        }
         body {
             margin: 0;
             padding: 0;
-            background: linear-gradient(135deg, #ff007f, #00e5ff);
-            background-size: cover;
-            font-family: 'Pricedown', sans-serif;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8)),
+                url('https://image.api.playstation.com/vulcan/ap/rnd/202312/0117/2ed8636ba24dc528c11ce13d421d098e94a555c4d0923019.jpg') center/cover no-repeat fixed;
+            font-family: system-ui, -apple-system, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            color: white;
-            text-align: center;
+            min-height: 100vh;
+            color: #fff;
         }
         .container {
-            background: rgba(0, 0, 0, 0.7);
-            padding: 40px;
-            border-radius: 15px;
-            border: 3px solid #ff007f;
-            box-shadow: 0 0 20px #ff007f, 0 0 40px #00e5ff;
+            background: rgba(20, 20, 25, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 50px 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
             width: 90%;
-            max-width: 500px;
+            max-width: 450px;
+            text-align: center;
         }
         h1 {
-            font-size: 3rem;
-            text-shadow: 2px 2px 4px #000;
-            margin-bottom: 20px;
+            font-family: 'Pricedown', sans-serif;
+            font-size: 3.5rem;
+            margin: 0 0 5px 0;
+            background: linear-gradient(to bottom, #ff7de3, #ff5e00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(255, 125, 227, 0.2);
             letter-spacing: 2px;
         }
+        .subtitle {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
         .counter {
-            font-size: 6rem;
-            color: #00e5ff;
-            text-shadow: 0 0 10px #00e5ff, 0 0 20px #ff007f;
+            font-size: 7rem;
+            font-weight: 800;
+            line-height: 1;
             margin: 20px 0;
+            color: #fff;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
         .controls, .admin-config {
             display: none;
             flex-direction: column;
             gap: 15px;
-            margin-top: 30px;
+            margin-top: 40px;
         }
         .btn-group {
             display: flex;
@@ -55,52 +73,79 @@
             justify-content: center;
         }
         button {
-            background: #ff007f;
+            background: rgba(255, 255, 255, 0.1);
             color: white;
-            border: none;
-            padding: 15px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 35px;
             font-size: 1.5rem;
             cursor: pointer;
-            border-radius: 10px;
-            font-family: 'Pricedown', sans-serif;
-            transition: 0.3s;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(5px);
         }
         button:hover {
-            background: #00e5ff;
-            color: #000;
-            box-shadow: 0 0 15px #00e5ff;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(1px);
+        }
+        #saveConfigBtn {
+            font-size: 1rem;
+            padding: 12px;
+            background: linear-gradient(45deg, #ff007f, #ff5e00);
+            border: none;
+            font-weight: bold;
+        }
+        #saveConfigBtn:hover {
+            background: linear-gradient(45deg, #ff5e00, #ff007f);
+            border: none;
         }
         input {
-            padding: 10px;
-            font-size: 1rem;
-            border-radius: 5px;
-            border: none;
-            font-family: sans-serif;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            padding: 12px 15px;
+            font-size: 0.95rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            outline: none;
+            transition: 0.2s;
             text-align: left;
+            direction: ltr;
+        }
+        input:focus {
+            border-color: #ff7de3;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
         }
         #statusMsg {
-            font-family: sans-serif;
-            font-size: 0.9rem;
-            color: #ff007f;
+            font-size: 0.85rem;
+            color: #ff7de3;
             margin-top: 10px;
+            min-height: 20px;
         }
-        @media (max-width: 600px) {
-            h1 { font-size: 2rem; }
-            .counter { font-size: 4rem; }
-            button { padding: 10px 20px; font-size: 1.2rem; }
+        @media (max-width: 480px) {
+            .container { padding: 40px 20px; }
+            h1 { font-size: 2.8rem; }
+            .counter { font-size: 5rem; }
+            button { padding: 12px 25px; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>GTA VI Mentions</h1>
+        <h1>GTA VI</h1>
+        <div class="subtitle">MENTIONS COUNTER</div>
         <div class="counter" id="countDisplay">0</div>
         
         <div class="admin-config" id="adminConfig">
             <input type="text" id="ghOwner" placeholder="GitHub Username">
             <input type="text" id="ghRepo" placeholder="Repository Name">
-            <input type="password" id="ghToken" placeholder="GitHub Personal Access Token">
-            <button id="saveConfigBtn">Login</button>
+            <input type="password" id="ghToken" placeholder="Personal Access Token">
+            <button id="saveConfigBtn">Login as Admin</button>
         </div>
 
         <div class="controls" id="adminControls">
@@ -108,7 +153,7 @@
                 <button id="addBtn">+</button>
                 <button id="subBtn">-</button>
             </div>
-            <p id="statusMsg"></p>
+            <div id="statusMsg"></div>
         </div>
     </div>
 
@@ -181,6 +226,7 @@
 
         async function updateCount(newCount) {
             statusMsg.innerText = 'Updating...';
+            statusMsg.style.color = '#fff';
             try {
                 const getRes = await fetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/count.json`, {
                     headers: { 'Authorization': `token ${ghToken}` }
@@ -205,13 +251,16 @@
                 if (putRes.ok) {
                     currentCount = newCount;
                     countDisplay.innerText = currentCount;
-                    statusMsg.innerText = 'Saved to GitHub!';
+                    statusMsg.innerText = 'Saved!';
+                    statusMsg.style.color = '#00ffaa';
                     setTimeout(() => statusMsg.innerText = '', 2000);
                 } else {
                     statusMsg.innerText = 'Update failed. Check token.';
+                    statusMsg.style.color = '#ff4444';
                 }
             } catch (e) {
                 statusMsg.innerText = 'Network Error';
+                statusMsg.style.color = '#ff4444';
             }
         }
 
