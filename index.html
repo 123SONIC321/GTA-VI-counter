@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA VI Mentions</title>
+    <style>
+        @font-face {
+            font-family: 'Pricedown';
+            src: url('https://db.onlinewebfonts.com/t/2090551733231bd46e5bc94014902187.woff2') format('woff2');
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff007f, #00e5ff);
+            background-size: cover;
+            font-family: 'Pricedown', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            border: 3px solid #ff007f;
+            box-shadow: 0 0 20px #ff007f, 0 0 40px #00e5ff;
+            width: 90%;
+            max-width: 500px;
+        }
+        h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px #000;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .counter {
+            font-size: 6rem;
+            color: #00e5ff;
+            text-shadow: 0 0 10px #00e5ff, 0 0 20px #ff007f;
+            margin: 20px 0;
+        }
+        .controls, .admin-config {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        button {
+            background: #ff007f;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: 10px;
+            font-family: 'Pricedown', sans-serif;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #00e5ff;
+            color: #000;
+            box-shadow: 0 0 15px #00e5ff;
+        }
+        input {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: none;
+            font-family: sans-serif;
+            text-align: left;
+        }
+        #statusMsg {
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            color: #ff007f;
+            margin-top: 10px;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .counter { font-size: 4rem; }
+            button { padding: 10px 20px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GTA VI Mentions</h1>
+        <div class="counter" id="countDisplay">0</div>
+        
+        <div class="admin-config" id="adminConfig">
+            <input type="text" id="ghOwner" placeholder="GitHub Username">
+            <input type="text" id="ghRepo" placeholder="Repository Name">
+            <input type="password" id="ghToken" placeholder="GitHub Personal Access Token">
+            <button id="saveConfigBtn">Login</button>
+        </div>
+
+        <div class="controls" id="adminControls">
+            <div class="btn-group">
+                <button id="addBtn">+</button>
+                <button id="subBtn">-</button>
+            </div>
+            <p id="statusMsg"></p>
+        </div>
+    </div>
+
+    <script>
+        const countDisplay = document.getElementById('countDisplay');
+        const adminConfig = document.getElementById('adminConfig');
+        const adminControls = document.getElementById('adminControls');
+        const ghOwnerInput = document.getElementById('ghOwner');
+        const ghRepoInput = document.getElementById('ghRepo');
+        const ghTokenInput = document.getElementById('ghToken');
+        const saveConfigBtn = document.getElementById('saveConfigBtn');
+        const addBtn = document.getElementById('addBtn');
+        const subBtn = document.getElementById('subBtn');
+        const statusMsg = document.getElementById('statusMsg');
+
+        let currentCount = 0;
+        let ghOwner = localStorage.getItem('ghOwner') || '';
+        let ghRepo = localStorage.getItem('ghRepo') || '';
+        let ghToken = localStorage.getItem('ghToken') || '';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const isAdmin = urlParams.get('admin') === 'true';
+
+        if (isAdmin) {
+            if (ghOwner && ghRepo && ghToken) {
+                adminControls.style.display = 'flex';
+            } else {
+                adminConfig.style.display = 'flex';
+            }
+        }
+
+        saveConfigBtn.addEventListener('click', () => {
+            localStorage.setItem('ghOwner', ghOwnerInput.value.trim());
+            localStorage.setItem('ghRepo', ghRepoInput.value.trim());
+            localStorage.setItem('ghToken', ghTokenInput.value.trim());
+            ghOwner = ghOwnerInput.value.trim();
+            ghRepo = ghRepoInput.value.trim();
+            ghToken = ghTokenInput.value.trim();
+            adminConfig.style.display = 'none';
+            adminControls.style.display = 'flex';
+            fetchCount();
+        });
+
+        async function fetchCount() {
+            try {
+                const url = isAdmin && ghToken 
+                    ? `https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/count.json` 
+                    : `count.json?t=${Date.now()}`;
+                
+                const headers = isAdmin && ghToken ? { 'Authorization': `token ${ghToken}` } : {};
+                const res = await fetch(url, { headers });
+                
+                if (isAdmin && ghToken) {
+                    if (res.ok) {
+                        const data = await res.json();
+                        const content = JSON.parse(decodeURIComponent(escape(atob(data.content))));
+                        currentCount = content.count;
+                    }
+                } else {
+                    if (res.ok) {
+                        const data = await res.json();
+                        currentCount = data.count;
+                    }
+                }
+                countDisplay.innerText = currentCount;
+            } catch (e) {
+                if (isAdmin) statusMsg.innerText = "Fetch Error";
+            }
+        }
+
+        async function updateCount(newCount) {
+            statusMsg.innerText = 'Updating...';
+            try {
+                const getRes = await fetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/count.json`, {
+                    headers: { 'Authorization': `token ${ghToken}` }
+                });
+                const fileData = await getRes.json();
+                
+                const newContent = btoa(unescape(encodeURIComponent(JSON.stringify({ count: newCount }))));
+                
+                const putRes = await fetch(`https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/count.json`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${ghToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: `Update count to ${newCount}`,
+                        content: newContent,
+                        sha: fileData.sha
+                    })
+                });
+
+                if (putRes.ok) {
+                    currentCount = newCount;
+                    countDisplay.innerText = currentCount;
+                    statusMsg.innerText = 'Saved to GitHub!';
+                    setTimeout(() => statusMsg.innerText = '', 2000);
+                } else {
+                    statusMsg.innerText = 'Update failed. Check token.';
+                }
+            } catch (e) {
+                statusMsg.innerText = 'Network Error';
+            }
+        }
+
+        addBtn.addEventListener('click', () => updateCount(currentCount + 1));
+        subBtn.addEventListener('click', () => {
+            if (currentCount > 0) updateCount(currentCount - 1);
+        });
+
+        fetchCount();
+        if (!isAdmin) {
+            setInterval(fetchCount, 15000);
+        }
+    </script>
+</body>
+</html>
