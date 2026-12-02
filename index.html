@@ -5,25 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GTA VI Mentions</title>
     <style>
-        @font-face {
-            font-family: 'Pricedown';
-            src: url('https://db.onlinewebfonts.com/t/2090551733231bd46e5bc94014902187.woff2') format('woff2');
-        }
         * {
             box-sizing: border-box;
         }
         body {
             margin: 0;
             padding: 0;
-            background: 
-                linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8)),
-                url('https://image.api.playstation.com/vulcan/ap/rnd/202312/0117/2ed8636ba24dc528c11ce13d421d098e94a555c4d0923019.jpg') center/cover no-repeat fixed;
+            background-image: url('bg-desktop.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
             font-family: system-ui, -apple-system, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             color: #fff;
+        }
+        @media (orientation: portrait) {
+            body {
+                background-image: url('bg-mobile.jpg');
+            }
         }
         .container {
             background: rgba(20, 20, 25, 0.4);
@@ -37,21 +40,18 @@
             max-width: 450px;
             text-align: center;
         }
-        h1 {
-            font-family: 'Pricedown', sans-serif;
-            font-size: 3.5rem;
-            margin: 0 0 5px 0;
-            background: linear-gradient(to bottom, #ff7de3, #ff5e00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 4px 20px rgba(255, 125, 227, 0.2);
-            letter-spacing: 2px;
+        .logo {
+            max-width: 100%;
+            width: 280px;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
         }
         .subtitle {
             font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.8);
             margin-bottom: 20px;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+            font-weight: bold;
         }
         .counter {
             font-size: 7rem;
@@ -61,7 +61,7 @@
             color: #fff;
             text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
-        .controls, .admin-config {
+        .controls, .admin-login {
             display: none;
             flex-direction: column;
             gap: 15px;
@@ -91,35 +91,34 @@
         button:active {
             transform: translateY(1px);
         }
-        #saveConfigBtn {
+        #loginBtn {
             font-size: 1rem;
             padding: 12px;
             background: linear-gradient(45deg, #ff007f, #ff5e00);
             border: none;
             font-weight: bold;
         }
-        #saveConfigBtn:hover {
+        #loginBtn:hover {
             background: linear-gradient(45deg, #ff5e00, #ff007f);
-            border: none;
         }
         input {
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.5);
             color: white;
             padding: 12px 15px;
             font-size: 0.95rem;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             outline: none;
             transition: 0.2s;
-            text-align: left;
+            text-align: center;
             direction: ltr;
         }
         input:focus {
             border-color: #ff7de3;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.7);
         }
         input::placeholder {
-            color: rgba(255, 255, 255, 0.4);
+            color: rgba(255, 255, 255, 0.5);
         }
         #statusMsg {
             font-size: 0.85rem;
@@ -129,7 +128,7 @@
         }
         @media (max-width: 480px) {
             .container { padding: 40px 20px; }
-            h1 { font-size: 2.8rem; }
+            .logo { width: 220px; }
             .counter { font-size: 5rem; }
             button { padding: 12px 25px; }
         }
@@ -137,15 +136,13 @@
 </head>
 <body>
     <div class="container">
-        <h1>GTA VI</h1>
+        <img src="logo.png" alt="GTA VI" class="logo">
         <div class="subtitle">MENTIONS COUNTER</div>
         <div class="counter" id="countDisplay">0</div>
         
-        <div class="admin-config" id="adminConfig">
-            <input type="text" id="ghOwner" placeholder="GitHub Username">
-            <input type="text" id="ghRepo" placeholder="Repository Name">
-            <input type="password" id="ghToken" placeholder="Personal Access Token">
-            <button id="saveConfigBtn">Login as Admin</button>
+        <div class="admin-login" id="adminLogin">
+            <input type="password" id="passInput" placeholder="Password">
+            <button id="loginBtn">Login</button>
         </div>
 
         <div class="controls" id="adminControls">
@@ -159,51 +156,49 @@
 
     <script>
         const countDisplay = document.getElementById('countDisplay');
-        const adminConfig = document.getElementById('adminConfig');
+        const adminLogin = document.getElementById('adminLogin');
         const adminControls = document.getElementById('adminControls');
-        const ghOwnerInput = document.getElementById('ghOwner');
-        const ghRepoInput = document.getElementById('ghRepo');
-        const ghTokenInput = document.getElementById('ghToken');
-        const saveConfigBtn = document.getElementById('saveConfigBtn');
+        const passInput = document.getElementById('passInput');
+        const loginBtn = document.getElementById('loginBtn');
         const addBtn = document.getElementById('addBtn');
         const subBtn = document.getElementById('subBtn');
         const statusMsg = document.getElementById('statusMsg');
 
+        const ghOwner = '123SONIC321';
+        const ghRepo = 'GTA-VI-counter';
+
         let currentCount = 0;
-        let ghOwner = localStorage.getItem('ghOwner') || '';
-        let ghRepo = localStorage.getItem('ghRepo') || '';
         let ghToken = localStorage.getItem('ghToken') || '';
 
         const urlParams = new URLSearchParams(window.location.search);
         const isAdmin = urlParams.get('admin') === 'true';
 
         if (isAdmin) {
-            if (ghOwner && ghRepo && ghToken) {
+            if (ghToken) {
                 adminControls.style.display = 'flex';
             } else {
-                adminConfig.style.display = 'flex';
+                adminLogin.style.display = 'flex';
             }
         }
 
-        saveConfigBtn.addEventListener('click', () => {
-            localStorage.setItem('ghOwner', ghOwnerInput.value.trim());
-            localStorage.setItem('ghRepo', ghRepoInput.value.trim());
-            localStorage.setItem('ghToken', ghTokenInput.value.trim());
-            ghOwner = ghOwnerInput.value.trim();
-            ghRepo = ghRepoInput.value.trim();
-            ghToken = ghTokenInput.value.trim();
-            adminConfig.style.display = 'none';
-            adminControls.style.display = 'flex';
-            fetchCount();
+        loginBtn.addEventListener('click', () => {
+            const token = passInput.value.trim();
+            if(token) {
+                localStorage.setItem('ghToken', token);
+                ghToken = token;
+                adminLogin.style.display = 'none';
+                adminControls.style.display = 'flex';
+                fetchCount();
+            }
         });
 
         async function fetchCount() {
             try {
-                const url = isAdmin && ghToken 
+                const url = (isAdmin && ghToken) 
                     ? `https://api.github.com/repos/${ghOwner}/${ghRepo}/contents/count.json` 
                     : `count.json?t=${Date.now()}`;
                 
-                const headers = isAdmin && ghToken ? { 'Authorization': `token ${ghToken}` } : {};
+                const headers = (isAdmin && ghToken) ? { 'Authorization': `token ${ghToken}` } : {};
                 const res = await fetch(url, { headers });
                 
                 if (isAdmin && ghToken) {
@@ -220,7 +215,7 @@
                 }
                 countDisplay.innerText = currentCount;
             } catch (e) {
-                if (isAdmin) statusMsg.innerText = "Fetch Error";
+                if (isAdmin) statusMsg.innerText = "Error";
             }
         }
 
@@ -255,8 +250,9 @@
                     statusMsg.style.color = '#00ffaa';
                     setTimeout(() => statusMsg.innerText = '', 2000);
                 } else {
-                    statusMsg.innerText = 'Update failed. Check token.';
+                    statusMsg.innerText = 'Failed. Wrong Password?';
                     statusMsg.style.color = '#ff4444';
+                    localStorage.removeItem('ghToken');
                 }
             } catch (e) {
                 statusMsg.innerText = 'Network Error';
