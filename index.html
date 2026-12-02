@@ -12,99 +12,179 @@
             margin: 0;
             padding: 0;
             background-color: #000;
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            background-repeat: no-repeat;
             font-family: system-ui, -apple-system, sans-serif;
             color: #fff;
-            transition: background-image 0.4s ease-in-out;
             height: 100vh;
-            width: 100vw;
             overflow: hidden;
             position: relative;
         }
+        #bgContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background-color: #000;
+        }
+        .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+        }
+        .bg-image.active {
+            opacity: 1;
+            animation: smoothZoom 20s linear forwards;
+        }
+        @keyframes smoothZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
         .container {
             position: absolute;
-            top: 50%;
             background: rgba(20, 20, 25, 0.15);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 30px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 25px;
             border-radius: 20px;
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-            width: 90%;
-            max-width: 315px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            width: 285px;
             text-align: center;
-        }
-        .pos-right {
-            left: 70%;
+            top: 50%;
             transform: translate(-50%, -50%);
+            transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1), top 0.6s cubic-bezier(0.22, 1, 0.36, 1), width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 10;
         }
-        .pos-left {
-            left: 30%;
-            transform: translate(-50%, -50%);
+        .align-right {
+            left: 75%;
+        }
+        .align-left {
+            left: 25%;
+        }
+        .align-center {
+            left: 50%;
+            top: 55%;
+            width: 90%;
+            max-width: 380px;
+            padding: 40px;
         }
         .logo {
             max-width: 100%;
-            width: 200px;
-            margin-bottom: 12px;
-            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.4));
+            width: 160px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+        }
+        @keyframes strokeCycle {
+            0% { -webkit-text-stroke-color: #ff007f; }
+            50% { -webkit-text-stroke-color: #ff5e00; }
+            100% { -webkit-text-stroke-color: #00e5ff; }
         }
         .subtitle {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 20px;
             letter-spacing: 3px;
             font-weight: 900;
-            background: linear-gradient(90deg, #ff007f, #ff5e00, #ffb347);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 10px rgba(255, 0, 127, 0.2);
+            -webkit-text-stroke: 1px #ff007f;
+            text-shadow: 2px 2px 0 #000;
+            animation: strokeCycle 8s ease-in-out infinite alternate;
         }
         .counter {
             font-size: 5.5rem;
             font-weight: 900;
             line-height: 1;
-            margin: 10px 0;
+            margin: 15px 0 10px 0;
             color: #fff;
-            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            -webkit-text-stroke: 1.5px #ff007f;
+            text-shadow: 4px 4px 0 #000;
+            animation: strokeCycle 8s ease-in-out infinite alternate;
+        }
+        .footer-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+            letter-spacing: 1px;
+            font-weight: normal;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 20;
+        }
+        .nav-btn {
+            background: rgba(20, 20, 25, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.8);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+        .nav-btn:active {
+            transform: scale(0.95);
         }
         @media (orientation: portrait) {
-            .container {
-                max-width: 420px;
-                padding: 40px;
-                left: 50%;
-                top: 55%;
-                transform: translate(-50%, -50%);
+            .nav-controls {
+                bottom: 40px;
             }
-            .logo {
-                width: 260px;
-            }
-            .subtitle {
-                font-size: 1.4rem;
-            }
-            .counter {
-                font-size: 7rem;
+            .nav-btn {
+                width: 55px;
+                height: 55px;
             }
         }
     </style>
 </head>
 <body>
-    <div id="capsule" class="container">
+    <div id="bgContainer"></div>
+
+    <div id="capsule" class="container align-center">
         <img src="https://www.rockstargames.com/VI/_next/static/media/vi.0hxa9~pf214xe.png?akim=1&imdensity=1&imwidth=360" alt="GTA VI" class="logo">
         <div class="subtitle">MENTIONS COUNTER</div>
         <div class="counter" id="countDisplay">0</div>
+        <div class="footer-text">Does He Know</div>
+    </div>
+
+    <div class="nav-controls" dir="ltr">
+        <div class="nav-btn" id="prevBtn">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </div>
+        <div class="nav-btn" id="nextBtn">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
     </div>
 
     <script>
-        const bgsRight = [
+        const bgsLeft = [
             "https://www.rockstargames.com/VI/_next/static/media/musicDesktop.0zwcbzhynnsc-.jpg?akim=1&imdensity=1&imwidth=2560",
             "https://www.rockstargames.com/VI/_next/static/media/mediaDesktop.11iioep6d3wsf.jpg?akim=1&imdensity=1&imwidth=2560",
             "https://www.rockstargames.com/VI/_next/static/media/gtaplusDesktop.0tq_of6u58s3a.jpg?akim=1&imdensity=1&imwidth=2560"
         ];
         
-        const bgsLeft = [
+        const bgsRight = [
             "https://www.rockstargames.com/VI/_next/static/media/screenshotsDesktop.0q9.0q677hl7h.jpg?akim=1&imdensity=1&imwidth=2560",
             "https://www.rockstargames.com/VI/_next/static/media/onlyInLeonidaDesktop.15y2n40f3axwo.jpg?akim=1&imdensity=1&imwidth=2560"
         ];
@@ -115,29 +195,93 @@
             "https://www.rockstargames.com/VI/_next/static/media/trailer-1.06b6paykx247w.jpg?akim=1&imdensity=1&imwidth=1280"
         ];
 
-        function setRandomBackground() {
-            const isMobile = window.matchMedia("(orientation: portrait)").matches;
-            const capsule = document.getElementById('capsule');
-            let selectedBg = "";
+        const desktopSlides = [
+            ...bgsLeft.map(url => ({url, align: 'align-left'})),
+            ...bgsRight.map(url => ({url, align: 'align-right'}))
+        ];
+        
+        const mobileSlides = bgsMobile.map(url => ({url, align: 'align-center'}));
 
-            capsule.classList.remove('pos-right', 'pos-left');
+        let currentIndex = 0;
+        let autoPlayTimer;
+        let isMobileState = window.matchMedia("(orientation: portrait)").matches;
+        let isAnimating = false;
 
-            if (isMobile) {
-                selectedBg = bgsMobile[Math.floor(Math.random() * bgsMobile.length)];
-            } else {
-                const allDesktop = [
-                    ...bgsRight.map(url => ({url, align: 'pos-right'})),
-                    ...bgsLeft.map(url => ({url, align: 'pos-left'}))
-                ];
-                const choice = allDesktop[Math.floor(Math.random() * allDesktop.length)];
-                selectedBg = choice.url;
-                capsule.classList.add(choice.align);
-            }
-
-            document.body.style.backgroundImage = `url('${selectedBg}')`;
+        function getSlides() {
+            return isMobileState ? mobileSlides : desktopSlides;
         }
 
-        setRandomBackground();
+        function renderSlide(index, isManual = false) {
+            if (isManual && isAnimating) return;
+
+            const slides = getSlides();
+            
+            if (index >= slides.length) {
+                index = 0;
+            } else if (index < 0) {
+                index = slides.length - 1;
+            }
+            
+            currentIndex = index;
+
+            if (isManual) {
+                isAnimating = true;
+                setTimeout(() => { isAnimating = false; }, 600);
+            }
+
+            const slide = slides[currentIndex];
+            const bgContainer = document.getElementById('bgContainer');
+            
+            const newBg = document.createElement('div');
+            newBg.className = 'bg-image';
+            newBg.style.backgroundImage = `url('${slide.url}')`;
+            newBg.style.transition = `opacity ${isManual ? '0.5s' : '2.5s'} ease-in-out`;
+            
+            bgContainer.appendChild(newBg);
+
+            void newBg.offsetWidth;
+            newBg.classList.add('active');
+
+            const capsule = document.getElementById('capsule');
+            capsule.className = `container ${slide.align}`;
+
+            setTimeout(() => {
+                const allBgs = document.querySelectorAll('.bg-image');
+                allBgs.forEach(bg => {
+                    if (bg !== newBg) bg.remove();
+                });
+            }, isManual ? 600 : 3000);
+        }
+
+        function resetAutoPlay() {
+            clearInterval(autoPlayTimer);
+            autoPlayTimer = setInterval(() => {
+                renderSlide(currentIndex + 1, false);
+            }, 8000);
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            renderSlide(currentIndex + 1, true);
+            resetAutoPlay();
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            renderSlide(currentIndex - 1, true);
+            resetAutoPlay();
+        });
+
+        window.addEventListener('resize', () => {
+            const newState = window.matchMedia("(orientation: portrait)").matches;
+            if (isMobileState !== newState) {
+                isMobileState = newState;
+                currentIndex = 0;
+                renderSlide(currentIndex, true);
+                resetAutoPlay();
+            }
+        });
+
+        renderSlide(Math.floor(Math.random() * getSlides().length), false);
+        resetAutoPlay();
 
         const countDisplay = document.getElementById('countDisplay');
 
