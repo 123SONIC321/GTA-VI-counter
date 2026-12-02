@@ -45,6 +45,17 @@
             0% { transform: scale(1); }
             100% { transform: scale(1.15); }
         }
+        #blurOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
         .container {
             position: absolute;
             background: rgba(20, 20, 25, 0.15);
@@ -80,10 +91,15 @@
             margin-bottom: 15px;
             filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
         }
-        @keyframes strokeCycle {
-            0% { -webkit-text-stroke-color: #ff007f; }
-            50% { -webkit-text-stroke-color: #ff5e00; }
-            100% { -webkit-text-stroke-color: #00e5ff; }
+        @keyframes strokeCycleSubtitle {
+            0% { text-shadow: 1px 1px 0 #ff007f, -1px -1px 0 #ff007f, 1px -1px 0 #ff007f, -1px 1px 0 #ff007f, 0px 1px 0 #ff007f, 0px -1px 0 #ff007f, 1px 0px 0 #ff007f, -1px 0px 0 #ff007f, 2px 2px 0 #000; }
+            50% { text-shadow: 1px 1px 0 #ff5e00, -1px -1px 0 #ff5e00, 1px -1px 0 #ff5e00, -1px 1px 0 #ff5e00, 0px 1px 0 #ff5e00, 0px -1px 0 #ff5e00, 1px 0px 0 #ff5e00, -1px 0px 0 #ff5e00, 2px 2px 0 #000; }
+            100% { text-shadow: 1px 1px 0 #00e5ff, -1px -1px 0 #00e5ff, 1px -1px 0 #00e5ff, -1px 1px 0 #00e5ff, 0px 1px 0 #00e5ff, 0px -1px 0 #00e5ff, 1px 0px 0 #00e5ff, -1px 0px 0 #00e5ff, 2px 2px 0 #000; }
+        }
+        @keyframes strokeCycleCounter {
+            0% { text-shadow: 1.5px 1.5px 0 #ff007f, -1.5px -1.5px 0 #ff007f, 1.5px -1.5px 0 #ff007f, -1.5px 1.5px 0 #ff007f, 0px 1.5px 0 #ff007f, 0px -1.5px 0 #ff007f, 1.5px 0px 0 #ff007f, -1.5px 0px 0 #ff007f, 4px 4px 0 #000; }
+            50% { text-shadow: 1.5px 1.5px 0 #ff5e00, -1.5px -1.5px 0 #ff5e00, 1.5px -1.5px 0 #ff5e00, -1.5px 1.5px 0 #ff5e00, 0px 1.5px 0 #ff5e00, 0px -1.5px 0 #ff5e00, 1.5px 0px 0 #ff5e00, -1.5px 0px 0 #ff5e00, 4px 4px 0 #000; }
+            100% { text-shadow: 1.5px 1.5px 0 #00e5ff, -1.5px -1.5px 0 #00e5ff, 1.5px -1.5px 0 #00e5ff, -1.5px 1.5px 0 #00e5ff, 0px 1.5px 0 #00e5ff, 0px -1.5px 0 #00e5ff, 1.5px 0px 0 #00e5ff, -1.5px 0px 0 #00e5ff, 4px 4px 0 #000; }
         }
         .subtitle {
             font-size: 1.4rem;
@@ -91,9 +107,7 @@
             margin-bottom: 20px;
             letter-spacing: 3px;
             font-weight: 900;
-            -webkit-text-stroke: 1px #ff007f;
-            text-shadow: 2px 2px 0 #000;
-            animation: strokeCycle 8s ease-in-out infinite alternate;
+            animation: strokeCycleSubtitle 8s ease-in-out infinite alternate;
         }
         .counter {
             font-size: 5.5rem;
@@ -101,9 +115,7 @@
             line-height: 1;
             margin: 15px 0 10px 0;
             color: #fff;
-            -webkit-text-stroke: 1.5px #ff007f;
-            text-shadow: 4px 4px 0 #000;
-            animation: strokeCycle 8s ease-in-out infinite alternate;
+            animation: strokeCycleCounter 8s ease-in-out infinite alternate;
         }
         .footer-text {
             font-size: 0.9rem;
@@ -148,6 +160,19 @@
             transform: scale(0.95);
         }
         @media (orientation: portrait) {
+            #blurOverlay {
+                opacity: 1;
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                background: rgba(0, 0, 0, 0.15);
+            }
+            .container {
+                background: transparent;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                border: none;
+                box-shadow: none;
+            }
             .nav-controls {
                 bottom: 40px;
             }
@@ -160,12 +185,13 @@
 </head>
 <body>
     <div id="bgContainer"></div>
+    <div id="blurOverlay"></div>
 
-    <div id="capsule" class="container align-center">
+    <div id="capsule" class="container align-center" dir="ltr">
         <img src="https://www.rockstargames.com/VI/_next/static/media/vi.0hxa9~pf214xe.png?akim=1&imdensity=1&imwidth=360" alt="GTA VI" class="logo">
         <div class="subtitle">MENTIONS COUNTER</div>
         <div class="counter" id="countDisplay">0</div>
-        <div class="footer-text">Does He Know</div>
+        <div class="footer-text">Does He Know?</div>
     </div>
 
     <div class="nav-controls" dir="ltr">
